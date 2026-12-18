@@ -1,26 +1,34 @@
+# დავალება 3 — Page Object Model & Allure Reporting
 
-# Homework 1 - Playwright Getting Started
+## ტესტების გაშვება
+Homework 3-ის ყველა ტესტის გასაშვებად:
+mvn clean test
 
-ტექნოლოგიები: Java, Maven, Playwright, TestNG, GitHub
+მხოლოდ სამი ახალი ტესტის კლასის გასაშვებად:
+mvn clean test -Dtest=ProductDetailsTest,ProductSearchTest,ShoppingCartTest
 
-პროექტი მოიცავს Playwright-ის საბაზისო სავარჯიშო ტესტებს (CommandsTest - pageTitleTest და searchTest,
-NavigationTest, BrowserContextTest),
-Constants კლასს და pom.xml კონფიგურაციას gettingStarted ბრენჩზე.
+## Allure Report-ის ნახვა
+ტესტების გაშვების შემდეგ Allure Report-ის გენერირებისა და ბრაუზერში გახსნისთვის:
+mvn allure:serve
 
-# პროექტის სტრუქტურა
 
-- pom.xml` — Maven კონფიგურაცია (Playwright Java, TestNG და პლაგინები).
-- src/main/java/ge/tbc/testautomation/data/Constants.java - URL-ები და მოსალოდნელი ტექსტური მნიშვნელობები.
-- src/test/java/ge/tbc/testautomation/CommandsTest.java - BeforeClass, BeforeMethod, AfterClass, AfterMethod
-- src/test/java/ge/tbc/testautomation/Tests.java - pageTitleTest და searchTest.
-- src/test/java/ge/tbc/testautomation/NavigationTest.java - navigationTest`.
-- src/test/java/ge/tbc/testautomation/BrowserContextTest.java - multipleContextsTest.
-# Browser Launch Options და Chromium ფლაგები
+## კითხვები და პასუხები
 
-- setHeadless(false): ხსნის Chromium-ს ვიზუალურ რეჟიმში, რომ ბრაუზერის ფანჯარა გამოჩნდეს.
-- setSlowMo(200): თითოეულ მოქმედებას 200 მილიწამიან დაყოვნებას უმატებს, რათა მოქმედებების შესრულება გამოჩნდეს.
-- setArgs(List.of("--window-size=1280,800")): Chromium-ს გადასცემს --window-size=1280,800, რითაც ბრაუზერის გარე ფანჯრის ზომა 1280×800-ზე დგება.
+### 1. თუ საძიებო ველის Placeholder შეიცვლება, რომელი კლასი უნდა შევცვალოთ და რატომ?
 
-# ბრაუზერის ფანჯრის ზომა (Window Size) vs. გვერდის Viewport
-Browser Window Size: ბრაუზერის მთლიანი გარე ფანჯრის ზომა - ჩარჩოებით,ტაბებით, მისამართის ველითა და სხვა ბრაუზერის პანელებით.
-Page Viewport:უშუალოდ ვებგვერდის შიდა სამუშაო არე,ბრაუზერის პანელებისა და ფანჯრის ჩარჩოების გარეშე.
+უნდა შევცვალოთ შესაბამისი Page Object კლასი, რადგან სწორედ ამ კლასში ინახება გვერდის ელემენტების ლოკატორები.
+
+### 2. რომელი Step გამოიყენეთ ხელახლა სხვადასხვა ტესტში? როგორ უწყობს მისი დაბრუნების ტიპი ხელს Method Chaining-ს?
+
+სხვადასხვა ტესტში ხელახლა გამოვიყენე `open()` მეთოდი, რომელიც მაღაზიის მთავარ გვერდს ხსნის.
+
+### 3. რატომ უნდა გადავიღოთ Screenshot Browser Context-ის დახურვამდე?
+
+Screenshot უნდა გადავიღოთ Browser Context-ის დახურვამდე, რადგან გვერდი და ბრაუზერის სესია ჯერ კიდევ
+აქტიური უნდა იყოს. Context-ის დახურვის შემდეგ გვერდზე წვდომა აღარ გვაქვს და Screenshot-ის გადაღება ვეღარ მოხერხდება.
+
+### 4. რა დამატებითი ინფორმაცია მოგვცა Allure-ში ჩავარდნილმა Step-მა, რასაც მხოლოდ საბოლოო Test Status ვერ გვიჩვენებდა?
+
+Allure-ში ჩავარდნილმა Step-მა გვიჩვენა კონკრეტულად რომელი ნაბიჯი შესრულდა შეცდომით,
+ასევე მოგვცა Assertion-ის შეცდომის დეტალები და Screenshot. მხოლოდ საბოლოო Test Status გვიჩვენებს,
+რომ ტესტი ჩავარდა, მაგრამ არა კონკრეტულად სად და რატომ მოხდა ეს.
