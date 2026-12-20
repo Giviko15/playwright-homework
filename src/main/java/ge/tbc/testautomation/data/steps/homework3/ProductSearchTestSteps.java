@@ -1,8 +1,8 @@
-package ge.tbc.testautomation.data.steps;
+package ge.tbc.testautomation.data.steps.homework3;
 
 import com.microsoft.playwright.Page;
 import ge.tbc.testautomation.data.Constants;
-import ge.tbc.testautomation.data.pages.ProductSearchTestPages;
+import ge.tbc.testautomation.data.pages.homework3.ProductSearchTestPages;
 import io.qameta.allure.Step;
 
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;

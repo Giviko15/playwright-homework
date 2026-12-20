@@ -10,4 +10,18 @@ public class Constants {
     public static final String DEMOQA = "https://demoqa.com/automation-practice-form";
     public static final String ECOMMERCE_URL = "https://ecommerce-playground.lambdatest.io/";
     public static final String ECOMMERCE_TITLE= "Search - Iphone";
+    public static final String FORM_URL = "https://demoqa.com/automation-practice-form";
+    public static final String FORM2_URL = "https://demoqa.com/select-menu";
+    public static final String FORM3_URL = "https://demoqa.com/auto-complete";
+    public static final String BUTTONS_URL = "https://demoqa.com/buttons";
+    public static final String DROPPABLE_URL = "https://demoqa.com/droppable";
+    public static final String FRAMES_URL = "https://demoqa.com/frames";
+    public static final String BROWSERWINDOWS_URL = "https://demoqa.com/browser-windows";
+    public static final String DEMOQABASE_URL = "https://demoqa.com/";
+    public static final String ALERTS_URL = "https://demoqa.com/alerts";
+    public static final String DOWNLOADS_URL = "https://demoqa.com/upload-download";
+
+
+
+
 }

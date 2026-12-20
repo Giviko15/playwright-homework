@@ -1,4 +1,4 @@
-package ge.tbc.testautomation;
+package ge.tbc.testautomation.oldtests;
 
 import com.microsoft.playwright.*;
 import org.testng.annotations.BeforeClass;

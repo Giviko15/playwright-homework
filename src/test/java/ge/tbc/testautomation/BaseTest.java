@@ -1,4 +1,4 @@
-package ge.tbc.testautomation.homework3.tests;
+package ge.tbc.testautomation;
 
 import com.microsoft.playwright.*;
 import io.qameta.allure.Allure;

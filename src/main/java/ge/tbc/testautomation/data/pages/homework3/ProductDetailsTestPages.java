@@ -1,10 +1,11 @@
-package ge.tbc.testautomation.data.pages;
+package ge.tbc.testautomation.data.pages.homework3;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
+import ge.tbc.testautomation.data.pages.BasePage;
 
-public class ProductDetailsTestPages extends BasePage{
+public class ProductDetailsTestPages extends BasePage {
 public final Locator search;
 public final Locator searchButton;
 public final Locator header;

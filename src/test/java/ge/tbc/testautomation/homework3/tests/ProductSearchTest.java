@@ -1,6 +1,7 @@
 package ge.tbc.testautomation.homework3.tests;
 
-import ge.tbc.testautomation.data.steps.ProductSearchTestSteps;
+import ge.tbc.testautomation.BaseTest;
+import ge.tbc.testautomation.data.steps.homework3.ProductSearchTestSteps;
 import io.qameta.allure.*;
 import org.testng.annotations.Test;
 
