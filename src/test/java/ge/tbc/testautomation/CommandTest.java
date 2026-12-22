@@ -11,7 +11,7 @@ public abstract class CommandTest {
     protected Playwright playwright;
     protected Browser browser;
     protected BrowserContext context;
-    protected static Page page;
+    protected Page page;
 
     @BeforeClass
     public void openBrowser() {
@@ -26,6 +26,9 @@ public abstract class CommandTest {
 
     @BeforeMethod
     public void openContext() {
+        if (browser == null || !browser.isConnected()) {
+            openBrowser();
+        }
         context = browser.newContext();
         page = context.newPage();
     }
