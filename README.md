@@ -1,30 +1,34 @@
-# DemoQA Practice Form — Playwright Java ავტომატიზაცია
+# დავალება 3 — Page Object Model & Allure Reporting
 
-### რეკომენდებული ლოკატორები vs. CSS / XPath
-რეკომენდებული ლოკატორები (getByPlaceholder, getByRole):  getByPlaceholder უფრო მდგრადია DOM-ზე,
-ხოლო getByLabel ამ გვერდის ველებზე პირდაპირ არ მუშაობდა.
-CSS / XPath (locator(...)):cssVsXpathTest-ში შედარებულია #userNumber CSS სელექტორი და
- //*[@id="userNumber"] XPath. ასევე გამოყენებულია #hobbiesWrapper > div.col-md-9.col-sm-12,
-  #gender-radio-1, #hobbies-checkbox-2, #example-modal-sizes-title-lg და 
-  .modal-content table tr:nth-child(...) td:nth-child(2) მოდალის ცხრილის უჯრების მისაღებად.
+## ტესტების გაშვება
+Homework 3-ის ყველა ტესტის გასაშვებად:
+mvn clean test
 
-### filter() vs. ჩაშენებული ლოკატორები (Nested Locators)
-**filter() + ჩაშენებული .locator(...): ელემენტებს ვფილტრავთ ტექსტით (setHasText("Reading") და setHasText("Sports")).
-**პირდაპირი ჩაშენებული/სტრუქტურული ლოკატორები: მოდალის ცხრილში გამოყენებულია .modal-content table tr:nth-child(1) td:nth-child(2), nth-child(2), nth-child(4) და nth-child(7) კონკრეტული რიგისა და სვეტის წასაკითხად.
+მხოლოდ სამი ახალი ტესტის კლასის გასაშვებად:
+mvn clean test -Dtest=ProductDetailsTest,ProductSearchTest,ShoppingCartTest
 
-### Playwright-ის Web-First ასერციები vs. AssertJ ასერციები
-**Playwright web-first ასერციები (assertThat(...)):გამოყენებულია hasValue(...), isChecked(), not().isChecked()
-და hasText(...) შემოწმებებისთვის. ავტომატურად ელოდება და იმეორებს შემოწმებას,
-სანამ UI ელემენტი სასურველ მნიშვნელობას ან სტატუსს მიიღებს.
-**AssertJ ასერციები (Assertions.assertThat(actualValues)...):გამოყენებულია
-List<String> კოლექციაზე (containsExactly(...) და allMatch(value -> value != null)),
-რადგან უკვე წაკითხულ Java სიას პირდაპირ, ლოდინის გარეშე ამოწმებს.
+## Allure Report-ის ნახვა
+ტესტების გაშვების შემდეგ Allure Report-ის გენერირებისა და ბრაუზერში გახსნისთვის:
+mvn allure:serve
 
-### რატომ არ უნდა გამოვიყენოთ Thread.sleep()
-Thread.sleep() ფიქსირებული დროით აჩერებს ნაკადს, რაც ტესტს ან ზედმეტად ანელებს, ან დროის არასაკმარისობისას მაინც
-აფეილებს. Playwright-ის assertThat() და auto-waiting ავტომატურად ელოდება
-მოდალის გამოჩენას და ტექსტის განახლებას, ამიტომ Thread.sleep() საჭირო არ არის.
 
-### data-testid  data-test ატრიბუტები DemoQA Practice Form-ის კონტროლებზე
-კოდში გამოყენებულ DemoQA Practice Form-ის კონტროლებზე data-testid ან data-test ატრიბუტები არ მოიძებნა.
-რადგან ეს ატრიბუტები ამ ელემენტებზე რეალურად არ არსებობს, getByTestId() გამოყენებული არ არის.
+## კითხვები და პასუხები
+
+### 1. თუ საძიებო ველის Placeholder შეიცვლება, რომელი კლასი უნდა შევცვალოთ და რატომ?
+
+უნდა შევცვალოთ შესაბამისი Page Object კლასი, რადგან სწორედ ამ კლასში ინახება გვერდის ელემენტების ლოკატორები.
+
+### 2. რომელი Step გამოიყენეთ ხელახლა სხვადასხვა ტესტში? როგორ უწყობს მისი დაბრუნების ტიპი ხელს Method Chaining-ს?
+
+სხვადასხვა ტესტში ხელახლა გამოვიყენე `open()` მეთოდი, რომელიც მაღაზიის მთავარ გვერდს ხსნის.
+
+### 3. რატომ უნდა გადავიღოთ Screenshot Browser Context-ის დახურვამდე?
+
+Screenshot უნდა გადავიღოთ Browser Context-ის დახურვამდე, რადგან გვერდი და ბრაუზერის სესია ჯერ კიდევ
+აქტიური უნდა იყოს. Context-ის დახურვის შემდეგ გვერდზე წვდომა აღარ გვაქვს და Screenshot-ის გადაღება ვეღარ მოხერხდება.
+
+### 4. რა დამატებითი ინფორმაცია მოგვცა Allure-ში ჩავარდნილმა Step-მა, რასაც მხოლოდ საბოლოო Test Status ვერ გვიჩვენებდა?
+
+Allure-ში ჩავარდნილმა Step-მა გვიჩვენა კონკრეტულად რომელი ნაბიჯი შესრულდა შეცდომით,
+ასევე მოგვცა Assertion-ის შეცდომის დეტალები და Screenshot. მხოლოდ საბოლოო Test Status გვიჩვენებს,
+რომ ტესტი ჩავარდა, მაგრამ არა კონკრეტულად სად და რატომ მოხდა ეს.
