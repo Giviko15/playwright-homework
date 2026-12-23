@@ -20,6 +20,10 @@ public class Constants {
     public static final String DEMOQABASE_URL = "https://demoqa.com/";
     public static final String ALERTS_URL = "https://demoqa.com/alerts";
     public static final String DOWNLOADS_URL = "https://demoqa.com/upload-download";
+    public static final String DEMO_URL = "https://demo.playwright.dev/api-mocking/";
+    public static final String FRUITS = "**/api/v1/fruits";
+    public static final String TBC_API = "https://apigw.tbcbank.ge/api/v1/sites/pages/GUqiOzYSjyg8jPpvBdYST?locale=en-US";
+    public static final String TBC_URL= "https://tbcbank.ge/en";
 
 
 
