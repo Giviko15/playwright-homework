@@ -24,6 +24,7 @@ public class Constants {
     public static final String FRUITS = "**/api/v1/fruits";
     public static final String TBC_API = "https://apigw.tbcbank.ge/api/v1/sites/pages/GUqiOzYSjyg8jPpvBdYST?locale=en-US";
     public static final String TBC_URL= "https://tbcbank.ge/en";
+    public static final String LAMBDATEST = "https://ecommerce-playground.lambdatest.io/";
 
 
 
