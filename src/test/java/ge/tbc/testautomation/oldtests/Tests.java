@@ -1,4 +1,4 @@
-package ge.tbc.testautomation;
+package ge.tbc.testautomation.oldtests;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
