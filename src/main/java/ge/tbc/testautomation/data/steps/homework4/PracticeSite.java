@@ -1,0 +1,11 @@
+package ge.tbc.testautomation.data.steps.homework4;
+
+import java.nio.file.Path;
+
+public final class PracticeSite {
+    public static final String BASE_URL = System.getProperty(
+            "lecture4.baseUrl", "https://demoqa.com").replaceFirst("/+$", "");
+    public static final Path SAMPLE_FILE = Path.of("target/downloads/sampleFile.jpeg");
+
+    private PracticeSite() {}
+}
